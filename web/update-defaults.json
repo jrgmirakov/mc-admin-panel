@@ -1,0 +1,4 @@
+{
+  "feedUrl": "http://localhost:4000/updates",
+  "_comment": "Overridden per-install by %APPDATA%/nova-panel/update-config.json. On your own primary machine leave as-is (it checks its own bundled server). On a friend's failover install, edit that file to point feedUrl at your Playit.gg address + /updates, e.g. http://your-tunnel.playit.gg:PORT/updates, so they get updates from you instead of trying their own idle server."
+}

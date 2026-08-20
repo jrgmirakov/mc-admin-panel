@@ -1,0 +1,41 @@
+name: AdminPanelBridge
+version: '1.0.0'
+main: com.adminpanel.bridge.AdminPanelBridge
+api-version: '1.21'
+author: jrGmirakov
+softdepend: [LuckPerms, Vault, Essentials, PlugManX, Chunky]
+
+commands:
+  panel:
+    description: Open the admin web panel
+    usage: /panel
+  техобслуживание:
+    description: Toggle maintenance mode
+    usage: /техобслуживание [on|off]
+    aliases: [maintenance]
+  check:
+    description: Send a player to the cheat-check world (run again to bring them back)
+    usage: /check <player>
+  тир:
+    description: Manage shooting-range zombies
+    usage: /тир создать|убрать|список|рекорды
+  тердебаг:
+    description: Console-only terrain probe (ground height + top block per column)
+    usage: /тердебаг <x1> <z1> <x2> <z2> [step]
+
+permissions:
+  adminpanel.use:
+    description: Allows opening the admin panel link
+    default: op
+  adminpanel.admin:
+    description: Full admin panel access
+    default: op
+  adminpanel.maintenance:
+    description: Allows toggling maintenance mode
+    default: op
+  adminpanel.maintenance.bypass:
+    description: Allows logging in while maintenance mode is on
+    default: op
+  adminpanel.check:
+    description: Allows sending/recalling players to the cheat-check world
+    default: op

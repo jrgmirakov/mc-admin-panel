@@ -1,0 +1,74 @@
+# AdminPanelBridge config
+api:
+  # 127.0.0.1 = only this PC. 0.0.0.0 = whole LAN can reach it (make sure your firewall/router isn't exposing it to the internet).
+  host: 127.0.0.1
+  port: 8081
+  # Auto-generated on first boot. The Node web-server needs this exact value as PLUGIN_API_TOKEN.
+  token: ""
+
+panel:
+  # Base URL of the web panel (the Node/Vite app), used to build the /panel chat link.
+  base-url: "http://localhost:5173"
+
+console:
+  # How many historical console lines to keep in memory for new WS subscribers.
+  buffer-size: 500
+
+anticheat:
+  enabled: true
+  speed:
+    enabled: true
+    # Max horizontal blocks/tick before flagging. Vanilla sprint is ~0.28-0.3/tick, but slopes,
+    # ice, soul sand, sprint-jumping and lag compensation all legitimately spike well above that -
+    # this is deliberately generous to avoid false positives; real speed-hacking is still far
+    # beyond this. Wind charges, explosions, knockback and similar launches are exempted
+    # separately via a velocity-change grace window, not by raising this number.
+    max-blocks-per-tick: 1.4
+  flight:
+    enabled: true
+    # Consecutive ticks airborne (not jumping, not gliding/levitating) before flagging. 80 ticks = 4s.
+    max-air-ticks: 80
+  reach:
+    enabled: true
+    max-distance: 4.2
+  punish:
+    # Violations only ever get logged + sent to the panel unless you flip this on.
+    auto-kick: false
+    kick-threshold: 40
+
+ai-moderation:
+  enabled: false
+  groq-api-key: ""
+  # mute | kick | ban
+  action: mute
+
+xray-watch:
+  enabled: true
+  window-minutes: 5
+  # Diamond ore breaks within the window before an admin alert fires. Alert-only, never punishes.
+  threshold: 12
+
+maintenance:
+  enabled: false
+
+telegram:
+  bot-token: ""
+  chat-id: ""
+
+dupe-watch:
+  enabled: true
+  # How often (seconds) to snapshot each online player's balance/diamond-block count.
+  check-interval-seconds: 30
+  # A jump within this window (minutes) counts as one spike, not several small ones adding up slowly.
+  window-minutes: 10
+  # Balance growth multiplier that counts as suspicious (e.g. 20 = balance grew 20x).
+  balance-multiplier: 20
+  # Also flag on any absolute jump at or above this, even if the multiplier looks small
+  # (protects low-balance players from a 20x jump that's still a tiny real amount).
+  balance-absolute-jump: 100000
+  diamond-block-jump: 64
+
+world-editor:
+  # Hard cap on how many blocks a single browser "clear region" action can touch - it runs
+  # synchronously on the main thread, so a huge region would freeze the server for this long.
+  max-volume: 50000
